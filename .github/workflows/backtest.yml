@@ -1,0 +1,37 @@
+name: Season Backtest
+
+# Actions → Season Backtest → Run workflow. Results download from the run page (Artifacts).
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: Season year
+        default: '2025'
+      start:
+        description: Start (MM-DD)
+        default: '03-01'
+      end:
+        description: End (MM-DD)
+        default: '09-30'
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r backend/requirements.txt
+      - name: Run backtest
+        working-directory: backend
+        env:
+          SYNOPTIC_TOKEN: ${{ secrets.SYNOPTIC_TOKEN }}
+          NWS_USER_AGENT: ${{ vars.NWS_USER_AGENT }}
+        run: python backtest.py --year ${{ inputs.year }} --start ${{ inputs.start }} --end ${{ inputs.end }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backtest-${{ inputs.year }}
+          path: |
+            backend/backtest/*.csv
+            backend/backtest/*.txt
