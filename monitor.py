@@ -4,9 +4,9 @@ import requests
 from datetime import datetime
 
 # --- CONFIGURATION (Zero-cost, unlimited Telegram alerts) ---
-TELEGRAM_BOT_TOKEN = '8665523487:AAHpUrzXi_t6RRFOQmA4MObRlcWhwSKQEfc'
-TELEGRAM_CHAT_ID = '8895086306'
-SYNOPTIC_API_TOKEN = '078a674e8fd24cc29e33d74f89ab66ba'
+TELEGRAM_BOT_TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN', '')
+TELEGRAM_CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID', '')
+SYNOPTIC_API_TOKEN = os.environ.get('SYNOPTIC_API_TOKEN', '')
 
 STATE_FILE = "waddell_state.json"
 
